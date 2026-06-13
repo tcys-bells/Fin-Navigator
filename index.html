@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fin Navigator — Chart Your Course to Financial Independence</title>
+  <meta name="description" content="Fin Navigator helps you map, track, and reach financial independence with personalised planning tools and expert guidance." />
+
+  <!-- Google Fonts: Instrument Serif (display) + Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── Reset & Tokens ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy:    #0B1F3A;
+      --ink:     #162D4E;
+      --ocean:   #1A5C8A;
+      --sky:     #3B8FC4;
+      --mist:    #E8F2FA;
+      --gold:    #C9973A;
+      --gold-lt: #F5E9D3;
+      --sand:    #F7F4EF;
+      --white:   #FFFFFF;
+      --text:    #1C1C1E;
+      --subtle:  #6B7280;
+      --border:  #D6E4F0;
+      --serif: 'Instrument Serif', Georgia, serif;
+      --sans:  'Inter', system-ui, sans-serif;
+      --radius: 12px;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      color: var(--text);
+      background: var(--white);
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ── Utility ── */
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    .section { padding: 96px 0; }
+    .section-label {
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(32px, 5vw, 52px);
+      line-height: 1.15;
+      color: var(--navy);
+      margin-bottom: 20px;
+    }
+    .section-body {
+      font-size: 17px;
+      color: var(--subtle);
+      max-width: 560px;
+      line-height: 1.8;
+    }
+    .btn {
+      display: inline-block;
+      padding: 14px 28px;
+      border-radius: var(--radius);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity .15s, transform .15s;
+    }
+    .btn:hover { opacity: .88; transform: translateY(-1px); }
+    .btn-primary { background: var(--gold); color: var(--white); }
+    .btn-outline { border: 1.5px solid var(--navy); color: var(--navy); }
+
+    /* ── Nav ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 22px;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .nav-logo span {
+      display: inline-block;
+      width: 32px; height: 32px;
+      border-radius: 8px;
+      background: var(--navy);
+      position: relative;
+      flex-shrink: 0;
+    }
+    /* Compass needle icon in logo */
+    .nav-logo span::before {
+      content: '';
+      position: absolute;
+      left: 50%; top: 50%;
+      transform: translate(-50%, -50%) rotate(-45deg);
+      width: 2px; height: 18px;
+      background: var(--gold);
+      border-radius: 2px;
+    }
+    .nav-logo span::after {
+      content: '';
+      position: absolute;
+      left: 50%; top: 50%;
+      transform: translate(-50%, -50%) rotate(-45deg);
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--white);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--subtle);
+      transition: color .15s;
+    }
+    .nav-links a:hover { color: var(--navy); }
+    .nav-cta { font-size: 14px; font-weight: 600; padding: 10px 20px; }
+    .nav-toggle { display: none; background: none; border: none; cursor: pointer; flex-direction: column; gap: 5px; }
+    .nav-toggle span { display: block; width: 24px; height: 2px; background: var(--navy); border-radius: 2px; transition: all .2s; }
+
+    /* ── Hero ── */
+    #hero {
+      background: var(--navy);
+      overflow: hidden;
+      position: relative;
+      padding: 120px 0 100px;
+    }
+    /* Grid watermark */
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+    /* Compass rose watermark */
+    #hero::after {
+      content: '';
+      position: absolute;
+      right: -120px; top: -120px;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      border: 80px solid rgba(255,255,255,.03);
+      pointer-events: none;
+    }
+    .hero-inner {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(201,151,58,.15);
+      border: 1px solid rgba(201,151,58,.3);
+      border-radius: 100px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--gold);
+      margin-bottom: 28px;
+    }
+    .hero-eyebrow::before { content: '✦'; font-size: 10px; }
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(38px, 6vw, 68px);
+      line-height: 1.1;
+      color: var(--white);
+      margin-bottom: 24px;
+    }
+    .hero-title em { font-style: italic; color: var(--gold); }
+    .hero-sub {
+      font-size: 18px;
+      color: rgba(255,255,255,.65);
+      line-height: 1.75;
+      margin-bottom: 40px;
+      max-width: 480px;
+    }
+    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-hero-primary { background: var(--gold); color: var(--white); }
+    .btn-hero-outline { border: 1.5px solid rgba(255,255,255,.3); color: var(--white); }
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+      margin-top: 56px;
+      padding-top: 40px;
+      border-top: 1px solid rgba(255,255,255,.1);
+    }
+    .hero-stat-num {
+      font-family: var(--serif);
+      font-size: 36px;
+      color: var(--white);
+      line-height: 1;
+    }
+    .hero-stat-label { font-size: 13px; color: rgba(255,255,255,.5); margin-top: 4px; }
+
+    /* Chart illustration */
+    .hero-visual {
+      position: relative;
+    }
+    .hero-card {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 20px;
+      padding: 32px;
+      position: relative;
+    }
+    .hero-card-label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.4);
+      margin-bottom: 8px;
+    }
+    .hero-card-value {
+      font-family: var(--serif);
+      font-size: 48px;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .hero-card-delta {
+      font-size: 14px;
+      color: #5FCF8A;
+      font-weight: 500;
+    }
+    /* SVG progress path */
+    .hero-chart { margin-top: 28px; width: 100%; overflow: visible; }
+    .hero-milestones {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .hero-milestone {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      color: rgba(255,255,255,.7);
+    }
+    .hero-milestone-bar-wrap {
+      flex: 1;
+      height: 4px;
+      background: rgba(255,255,255,.1);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .hero-milestone-bar {
+      height: 100%;
+      border-radius: 4px;
+      background: var(--gold);
+    }
+    .hero-milestone-pct {
+      font-size: 12px;
+      color: var(--gold);
+      min-width: 34px;
+      text-align: right;
+    }
+
+    /* Floating badge */
+    .hero-badge {
+      position: absolute;
+      bottom: -20px;
+      left: -24px;
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 8px 32px rgba(0,0,0,.25);
+    }
+    .hero-badge-icon {
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      background: var(--gold-lt);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+    }
+    .hero-badge-text { font-size: 13px; font-weight: 600; color: var(--navy); line-height: 1.3; }
+    .hero-badge-sub { font-size: 11px; color: var(--subtle); font-weight: 400; }
+
+    /* ── FI Pitch ── */
+    #independence {
+      background: var(--sand);
+    }
+    .fi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .fi-number-display {
+      position: relative;
+    }
+    .fi-big {
+      font-family: var(--serif);
+      font-size: clamp(80px, 14vw, 140px);
+      color: var(--navy);
+      line-height: .9;
+      opacity: .08;
+      pointer-events: none;
+      user-select: none;
+    }
+    .fi-over {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      transform: translateY(-50%);
+      padding-left: 16px;
+    }
+    .fi-over-num {
+      font-family: var(--serif);
+      font-size: clamp(36px, 5vw, 56px);
+      color: var(--navy);
+      line-height: 1;
+    }
+    .fi-over-label { font-size: 15px; color: var(--subtle); margin-top: 8px; }
+    .fi-pillars {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 40px;
+    }
+    .fi-pillar {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .fi-pillar-icon { font-size: 24px; margin-bottom: 10px; }
+    .fi-pillar-title { font-weight: 600; font-size: 14px; color: var(--navy); margin-bottom: 4px; }
+    .fi-pillar-desc { font-size: 13px; color: var(--subtle); line-height: 1.55; }
+    .fi-quote {
+      margin-top: 32px;
+      padding: 24px;
+      border-left: 3px solid var(--gold);
+      background: var(--white);
+      border-radius: 0 var(--radius) var(--radius) 0;
+    }
+    .fi-quote p {
+      font-family: var(--serif);
+      font-size: 19px;
+      color: var(--navy);
+      line-height: 1.55;
+      font-style: italic;
+    }
+    .fi-quote cite { display: block; font-size: 13px; color: var(--subtle); margin-top: 10px; font-style: normal; }
+
+    /* ── Services ── */
+    #services { background: var(--white); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 56px;
+    }
+    .service-card {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 28px;
+      transition: border-color .2s, box-shadow .2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 3px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .25s;
+    }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-card:hover { border-color: var(--sky); box-shadow: 0 4px 24px rgba(26,92,138,.08); }
+    .service-icon {
+      width: 48px; height: 48px;
+      background: var(--mist);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px;
+      margin-bottom: 20px;
+    }
+    .service-title { font-weight: 600; font-size: 17px; color: var(--navy); margin-bottom: 10px; }
+    .service-desc { font-size: 15px; color: var(--subtle); line-height: 1.65; }
+    .service-link {
+      display: inline-block;
+      margin-top: 18px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ocean);
+    }
+    .service-link::after { content: ' →'; }
+
+    /* ── Testimonials ── */
+    #testimonials { background: var(--mist); }
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 56px;
+    }
+    .testi-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 28px;
+      border: 1px solid var(--border);
+    }
+    .testi-stars { color: var(--gold); font-size: 14px; letter-spacing: 2px; margin-bottom: 16px; }
+    .testi-text { font-size: 15px; color: var(--text); line-height: 1.7; font-style: italic; margin-bottom: 20px; }
+    .testi-author { display: flex; align-items: center; gap: 12px; }
+    .testi-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: var(--white);
+      font-weight: 600;
+      font-size: 14px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .testi-name { font-weight: 600; font-size: 14px; color: var(--navy); }
+    .testi-role { font-size: 12px; color: var(--subtle); }
+
+    /* ── FAQ ── */
+    #faq { background: var(--white); }
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 56px;
+    }
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .faq-q { font-weight: 600; font-size: 15px; color: var(--navy); margin-bottom: 10px; }
+    .faq-a { font-size: 14px; color: var(--subtle); line-height: 1.65; }
+
+    /* ── Find Us + Hours ── */
+    #find-us { background: var(--navy); }
+    .find-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+    #find-us .section-title { color: var(--white); }
+    #find-us .section-label { color: var(--gold); }
+    #find-us .section-body { color: rgba(255,255,255,.6); }
+    .find-details { margin-top: 32px; display: flex; flex-direction: column; gap: 20px; }
+    .find-row {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .find-row-icon {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      background: rgba(255,255,255,.08);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .find-row-label { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: rgba(255,255,255,.35); margin-bottom: 4px; }
+    .find-row-value { font-size: 15px; color: rgba(255,255,255,.85); line-height: 1.55; }
+    .hours-card {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 16px;
+      padding: 32px;
+    }
+    .hours-title { font-family: var(--serif); font-size: 24px; color: var(--white); margin-bottom: 24px; }
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+      font-size: 14px;
+    }
+    .hours-row:last-child { border-bottom: none; }
+    .hours-day { color: rgba(255,255,255,.55); }
+    .hours-time { color: var(--white); font-weight: 500; }
+    .hours-closed { color: rgba(255,255,255,.3); }
+    .hours-badge {
+      display: inline-block;
+      background: rgba(95,207,138,.15);
+      border: 1px solid rgba(95,207,138,.3);
+      color: #5FCF8A;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 100px;
+    }
+
+    /* ── Map placeholder ── */
+    .map-box {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.1);
+      margin-top: 32px;
+      height: 200px;
+      background: rgba(255,255,255,.04);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 8px;
+      color: rgba(255,255,255,.3);
+      font-size: 14px;
+    }
+    .map-box-icon { font-size: 32px; }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--ink);
+      padding: 40px 0;
+      border-top: 1px solid rgba(255,255,255,.06);
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-logo { font-family: var(--serif); font-size: 18px; color: var(--white); }
+    .footer-copy { font-size: 13px; color: rgba(255,255,255,.3); }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a { font-size: 13px; color: rgba(255,255,255,.4); transition: color .15s; }
+    .footer-links a:hover { color: var(--white); }
+
+    /* ── Mobile ── */
+    @media (max-width: 768px) {
+      .nav-links, .nav-cta { display: none; }
+      .nav-toggle { display: flex; }
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      .hero-stats { gap: 24px; }
+      .fi-grid { grid-template-columns: 1fr; }
+      .fi-pillars { grid-template-columns: 1fr; }
+      .fi-number-display { display: none; }
+      .services-grid { grid-template-columns: 1fr; }
+      .testi-grid { grid-template-columns: 1fr; }
+      .faq-grid { grid-template-columns: 1fr; }
+      .find-grid { grid-template-columns: 1fr; }
+      .footer-inner { flex-direction: column; text-align: center; }
+    }
+    @media (max-width: 480px) {
+      .section { padding: 64px 0; }
+      #hero { padding: 80px 0 64px; }
+      .hero-actions { flex-direction: column; }
+      .btn { text-align: center; }
+    }
+
+    /* Mobile nav drawer */
+    #mobile-nav {
+      display: none;
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      padding: 16px 24px 24px;
+      flex-direction: column;
+      gap: 4px;
+    }
+    #mobile-nav.open { display: flex; }
+    #mobile-nav a {
+      display: block;
+      padding: 10px 0;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--navy);
+      border-bottom: 1px solid var(--border);
+    }
+    #mobile-nav a:last-child { border-bottom: none; }
+  </style>
+</head>
+<body>
+
+<!-- ── Navigation ── -->
+<nav>
+  <div class="container nav-inner">
+    <a href="#hero" class="nav-logo">
+      <span></span>
+      Fin Navigator
+    </a>
+    <ul class="nav-links">
+      <li><a href="#independence">Why FI</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#testimonials">Stories</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#find-us">Find Us</a></li>
+    </ul>
+    <a href="#find-us" class="btn btn-primary btn-cta nav-cta" style="border-radius:8px; padding:10px 20px; font-size:14px;">Book a Call</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div id="mobile-nav">
+    <a href="#independence" onclick="closeMobileNav()">Why FI</a>
+    <a href="#services" onclick="closeMobileNav()">Services</a>
+    <a href="#testimonials" onclick="closeMobileNav()">Stories</a>
+    <a href="#faq" onclick="closeMobileNav()">FAQ</a>
+    <a href="#find-us" onclick="closeMobileNav()">Find Us &amp; Book</a>
+  </div>
+</nav>
+
+<!-- ── Hero ── -->
+<section id="hero">
+  <div class="container hero-inner">
+    <div class="hero-content">
+      <div class="hero-eyebrow">Your journey to financial freedom starts here</div>
+      <h1 class="hero-title">
+        Chart your course to <em>financial independence</em>
+      </h1>
+      <p class="hero-sub">
+        Fin Navigator gives you the personalised roadmap, tools, and expert guidance to reach FI on your terms — not someone else's timeline.
+      </p>
+      <div class="hero-actions">
+        <a href="#find-us" class="btn btn-hero-primary btn">Book a free discovery call</a>
+        <a href="#services" class="btn btn-hero-outline btn">Explore services</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-num">2,400+</div>
+          <div class="hero-stat-label">clients on the path to FI</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">$1.2B</div>
+          <div class="hero-stat-label">in assets navigated</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">12 yrs</div>
+          <div class="hero-stat-label">of FI planning expertise</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero visual card -->
+    <div class="hero-visual">
+      <div class="hero-card">
+        <div class="hero-card-label">FI Progress</div>
+        <div class="hero-card-value">$647k</div>
+        <div class="hero-card-delta">↑ 18% this year · FI target $1.2M</div>
+
+        <!-- Simple SVG sparkline -->
+        <svg class="hero-chart" viewBox="0 0 320 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="cg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#C9973A" stop-opacity=".25"/>
+              <stop offset="100%" stop-color="#C9973A" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <path d="M0 90 L40 80 L80 72 L120 60 L160 50 L200 38 L240 28 L280 18 L320 10" stroke="#C9973A" stroke-width="2" stroke-linecap="round"/>
+          <path d="M0 90 L40 80 L80 72 L120 60 L160 50 L200 38 L240 28 L280 18 L320 10 L320 100 L0 100Z" fill="url(#cg)"/>
+          <circle cx="320" cy="10" r="4" fill="#C9973A"/>
+          <circle cx="320" cy="10" r="8" fill="#C9973A" fill-opacity=".2"/>
+        </svg>
+
+        <div class="hero-milestones">
+          <div class="hero-milestone">
+            <span style="font-size:12px; min-width:90px;">Emergency fund</span>
+            <div class="hero-milestone-bar-wrap"><div class="hero-milestone-bar" style="width:100%"></div></div>
+            <span class="hero-milestone-pct">100%</span>
+          </div>
+          <div class="hero-milestone">
+            <span style="font-size:12px; min-width:90px;">Investments</span>
+            <div class="hero-milestone-bar-wrap"><div class="hero-milestone-bar" style="width:72%"></div></div>
+            <span class="hero-milestone-pct">72%</span>
+          </div>
+          <div class="hero-milestone">
+            <span style="font-size:12px; min-width:90px;">FI number</span>
+            <div class="hero-milestone-bar-wrap"><div class="hero-milestone-bar" style="width:54%"></div></div>
+            <span class="hero-milestone-pct">54%</span>
+          </div>
+        </div>
+
+        <div class="hero-badge">
+          <div class="hero-badge-icon">🧭</div>
+          <div>
+            <div class="hero-badge-text">On track</div>
+            <div class="hero-badge-sub">FI in 8.3 years</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Financial Independence Pitch ── -->
+<section id="independence" class="section">
+  <div class="container fi-grid">
+
+    <!-- Left: number art -->
+    <div class="fi-number-display" style="min-height: 280px;">
+      <div class="fi-big">FI</div>
+      <div class="fi-over">
+        <div class="fi-over-num">Financial<br/>Independence</div>
+        <div class="fi-over-label">is closer than you think.</div>
+        <a href="#services" class="btn btn-primary btn" style="margin-top: 28px; display: inline-block;">See how we help →</a>
+      </div>
+    </div>
+
+    <!-- Right: copy + pillars -->
+    <div>
+      <div class="section-label">The FI Philosophy</div>
+      <h2 class="section-title">Work because you want to, not because you have to</h2>
+      <p class="section-body">
+        Financial independence isn't about being rich — it's about having enough. Enough saved, enough invested, and enough clarity to live life on your own terms. We help you calculate your number, close the gap, and cross the finish line.
+      </p>
+
+      <div class="fi-pillars">
+        <div class="fi-pillar">
+          <div class="fi-pillar-icon">🔢</div>
+          <div class="fi-pillar-title">Know your FI number</div>
+          <div class="fi-pillar-desc">We calculate exactly how much you need, using the 4% rule and your real spending data.</div>
+        </div>
+        <div class="fi-pillar">
+          <div class="fi-pillar-icon">📈</div>
+          <div class="fi-pillar-title">Grow your wealth</div>
+          <div class="fi-pillar-desc">Diversified investment strategy tailored to your timeline, risk tolerance, and tax situation.</div>
+        </div>
+        <div class="fi-pillar">
+          <div class="fi-pillar-icon">🛡️</div>
+          <div class="fi-pillar-title">Protect what you build</div>
+          <div class="fi-pillar-desc">Insurance, estate planning, and drawdown strategies that keep your future safe.</div>
+        </div>
+        <div class="fi-pillar">
+          <div class="fi-pillar-icon">🧭</div>
+          <div class="fi-pillar-title">Stay on course</div>
+          <div class="fi-pillar-desc">Regular check-ins and a living plan that adapts as your life changes.</div>
+        </div>
+      </div>
+
+      <div class="fi-quote">
+        <p>"The goal isn't more money. The goal is living life on your own terms."</p>
+        <cite>— Chris Hogan, financial author &amp; speaker</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Services ── -->
+<section id="services" class="section" style="background: var(--white);">
+  <div class="container">
+    <div class="section-label">What we do</div>
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 24px;">
+      <h2 class="section-title" style="max-width: 520px;">A full suite of FI-focused financial services</h2>
+      <a href="#find-us" class="btn btn-outline btn" style="flex-shrink: 0;">Talk to an advisor →</a>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🗺️</div>
+        <div class="service-title">FI Roadmap Planning</div>
+        <div class="service-desc">A comprehensive, personalised plan that maps every step from where you are today to the moment you reach financial independence.</div>
+        <a href="#find-us" class="service-link">Learn more</a>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📊</div>
+        <div class="service-title">Investment Management</div>
+        <div class="service-desc">Actively managed and index-based portfolios built around your FI timeline, with quarterly rebalancing and tax-loss harvesting.</div>
+        <a href="#find-us" class="service-link">Learn more</a>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🏠</div>
+        <div class="service-title">Property &amp; Net Worth</div>
+        <div class="service-desc">Whether property is part of your FI strategy or not, we model every scenario — mortgage payoff, rental income, BRRR, REITs.</div>
+        <a href="#find-us" class="service-link">Learn more</a>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">💰</div>
+        <div class="service-title">Tax Optimisation</div>
+        <div class="service-desc">We structure your accounts, contributions, and drawdowns to legally minimise the tax you pay — now and in retirement.</div>
+        <a href="#find-us" class="service-link">Learn more</a>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🌐</div>
+        <div class="service-title">Expat &amp; Cross-Border Planning</div>
+        <div class="service-desc">Navigating dual tax treaties, CPF optimisation, foreign assets, and currency risk for Singapore-based clients with global ties.</div>
+        <a href="#find-us" class="service-link">Learn more</a>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📅</div>
+        <div class="service-title">FI Coaching &amp; Accountability</div>
+        <div class="service-desc">Monthly one-on-one sessions to review your progress, adjust your plan, and keep you motivated on the long road to FI.</div>
+        <a href="#find-us" class="service-link">Learn more</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Testimonials ── -->
+<section id="testimonials" class="section">
+  <div class="container">
+    <div class="section-label">Client stories</div>
+    <h2 class="section-title">Real people, real progress</h2>
+
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Fin Navigator gave us a clear number for the first time ever. We went from feeling lost to knowing exactly when we'd be free. That clarity changed everything."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">SM</div>
+          <div>
+            <div class="testi-name">Sarah M.</div>
+            <div class="testi-role">Software engineer, FI in 6 years</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"As an expat juggling three currencies and two tax regimes, I needed more than generic advice. The team here actually gets international complexity."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">JL</div>
+          <div>
+            <div class="testi-name">James L.</div>
+            <div class="testi-role">British expat in Singapore, age 41</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"I reached FI at 44. It wasn't magic — it was having a plan I actually stuck to. Fin Navigator kept me honest every single month for seven years."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background: var(--ocean);">RK</div>
+          <div>
+            <div class="testi-name">Riya K.</div>
+            <div class="testi-role">Former marketing director, now free</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FAQ ── -->
+<section id="faq" class="section" style="background: var(--white);">
+  <div class="container">
+    <div class="section-label">Common questions</div>
+    <h2 class="section-title">Everything you might be wondering</h2>
+
+    <div class="faq-grid">
+      <div class="faq-item">
+        <div class="faq-q">What is my FI number and how is it calculated?</div>
+        <div class="faq-a">Your FI number is the invested portfolio size that can sustain your lifestyle indefinitely using the 4% safe withdrawal rate. If you spend $60,000/year, your FI number is $1.5 million. We refine this with your actual spending data and tax situation.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">How much does working with Fin Navigator cost?</div>
+        <div class="faq-a">We offer a transparent fee-only model: a one-time FI Roadmap fee starting at $1,500, and ongoing advisory from 0.5% of assets under management per year. No commissions, no hidden product referrals.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Do I need to have a lot of money already?</div>
+        <div class="faq-a">Not at all. Many of our best outcomes start with clients who are early in their journey. What matters is that you're committed to the process — we'll meet you wherever you are financially.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Do you work with clients outside Singapore?</div>
+        <div class="faq-a">Yes. We work with clients across Asia, Australia, the UK, and the US. All meetings are available via video call and we have deep experience with cross-border tax and investment complexity.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">How often will we meet?</div>
+        <div class="faq-a">FI Roadmap clients meet quarterly. Coaching plan clients meet monthly. We also send mid-quarter portfolio reviews and are always reachable by email for urgent questions.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Is Fin Navigator a licensed financial adviser?</div>
+        <div class="faq-a">Yes. We are licensed by the Monetary Authority of Singapore (MAS) under the Financial Advisers Act. Your interests are our legal obligation — not a marketing claim.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Find Us + Hours ── -->
+<section id="find-us" class="section">
+  <div class="container find-grid">
+
+    <!-- Contact -->
+    <div>
+      <div class="section-label">Find us</div>
+      <h2 class="section-title">Let's start your FI journey together</h2>
+      <p class="section-body">Book a free 30-minute discovery call. No hard sell — just an honest look at where you are and what's possible.</p>
+
+      <div class="find-details">
+        <div class="find-row">
+          <div class="find-row-icon">📍</div>
+          <div>
+            <div class="find-row-label">Office</div>
+            <div class="find-row-value">12 Marina Boulevard, #15-04<br/>Marina Bay Financial Centre, Singapore 018982</div>
+          </div>
+        </div>
+        <div class="find-row">
+          <div class="find-row-icon">📞</div>
+          <div>
+            <div class="find-row-label">Phone</div>
+            <div class="find-row-value">+65 6123 4567</div>
+          </div>
+        </div>
+        <div class="find-row">
+          <div class="find-row-icon">✉️</div>
+          <div>
+            <div class="find-row-label">Email</div>
+            <div class="find-row-value">hello@finnavigator.com</div>
+          </div>
+        </div>
+        <div class="find-row">
+          <div class="find-row-icon">🌐</div>
+          <div>
+            <div class="find-row-label">Also available</div>
+            <div class="find-row-value">Video calls worldwide via Zoom or Teams</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="map-box">
+        <div class="map-box-icon">🗺️</div>
+        <div>Paste your Google Maps embed here</div>
+      </div>
+    </div>
+
+    <!-- Hours -->
+    <div>
+      <div class="hours-card">
+        <div class="hours-title">Office &amp; call hours</div>
+
+        <div class="hours-row">
+          <span class="hours-day">Monday</span>
+          <span class="hours-time">9:00 am – 6:00 pm <span class="hours-badge">Open</span></span>
+        </div>
+        <div class="hours-row">
+          <span class="hours-day">Tuesday</span>
+          <span class="hours-time">9:00 am – 6:00 pm</span>
+        </div>
+        <div class="hours-row">
+          <span class="hours-day">Wednesday</span>
+          <span class="hours-time">9:00 am – 6:00 pm</span>
+        </div>
+        <div class="hours-row">
+          <span class="hours-day">Thursday</span>
+          <span class="hours-time">9:00 am – 6:00 pm</span>
+        </div>
+        <div class="hours-row">
+          <span class="hours-day">Friday</span>
+          <span class="hours-time">9:00 am – 5:00 pm</span>
+        </div>
+        <div class="hours-row">
+          <span class="hours-day">Saturday</span>
+          <span class="hours-time">10:00 am – 1:00 pm</span>
+        </div>
+        <div class="hours-row">
+          <span class="hours-day">Sunday</span>
+          <span class="hours-closed">Closed</span>
+        </div>
+
+        <div style="margin-top: 28px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.08);">
+          <p style="font-size: 13px; color: rgba(255,255,255,.4); margin-bottom: 16px;">Ready to take the first step?</p>
+          <a href="mailto:hello@finnavigator.com" class="btn btn-primary btn" style="display:block; text-align:center;">Book a free discovery call</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── Footer ── -->
+<footer>
+  <div class="container footer-inner">
+    <div class="footer-logo">Fin Navigator</div>
+    <div class="footer-copy">© 2026 Fin Navigator Pte Ltd · MAS Licensed · All rights reserved</div>
+    <div class="footer-links">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Disclaimer</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const toggle = document.getElementById('navToggle');
+  const mobileNav = document.getElementById('mobile-nav');
+  toggle.addEventListener('click', () => mobileNav.classList.toggle('open'));
+  function closeMobileNav() { mobileNav.classList.remove('open'); }
+</script>
+
+<!-- PASTE YOUR CHATBOT EMBED SNIPPET HERE -->
+
+</body>
+</html>
